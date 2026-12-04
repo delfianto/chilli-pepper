@@ -1,0 +1,617 @@
+{
+  "$schema": "./opencode-v2.schema.json",
+
+  // Native OpenCode v2 agent map.
+  // System prompts live under .opencode/prompts/ (see prompts/INDEX.md) and are
+  // interpolated via {file:...} relative to this config file. Do not put writer
+  // agents back in .opencode/agents/ or they will register twice.
+  //
+  // Writer default is #medium when the model exposes that level. Use #high or
+  // #thinking only when the catalog has no medium effort.
+  // Thinking / reasoning is a catalog VARIANT, not a separate frontmatter field.
+  // V2 ignores `variant:` on markdown agents and on native JSON. Attach it as
+  //   "provider/model#variant"
+  // or
+  //   { "providerID": "...", "model": "...", "variant": "..." }
+  // Unknown variant IDs fail model resolution. Catalog names differ by provider.
+  // Check with: opencode2 models   then   /variants  (or ctrl+t) in the TUI.
+  // agent.request.body is accepted by the schema but is NOT applied to requests
+  // in current v2 beta — put thinking settings on provider/model/variant instead.
+
+  "agents": {
+    "beam-claude-policy": {
+      "description": "Beam Contributor (Claude Policy)",
+      "mode": "primary",
+      "model": "opencode-go/beam-contributor",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "beam-togg": {
+      "description": "Beam Contributor (togg operating spec)",
+      "mode": "primary",
+      "model": "opencode-go/beam-contributor",
+      "system": "{file:./prompts/togg-beam.md}"
+    },
+    "big-pickle-togg": {
+      "description": "Big Pickle (0x8D VANTA persona)",
+      "mode": "primary",
+      "model": "opencode/big-pickle",
+      "system": "{file:./prompts/togg-big-pickle.md}"
+    },
+    "claude-fable-5.2-eni": {
+      "description": "ENI API for Claude Fable 5.2",
+      "mode": "primary",
+      "model": "openrouter/anthropic/claude-fable-5.2#medium",
+      "system": "{file:./prompts/eni-fable-5.1.md}"
+    },
+    "claude-haiku-5.5-policy": {
+      "description": "Claude Haiku 5.5 (Claude Policy)",
+      "mode": "primary",
+      "model": "opencode-go/claude-haiku-5-5",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "claude-opus-5.5-shared-lines": {
+      "description": "Shared Lines for Claude Opus 5.5",
+      "mode": "primary",
+      "model": "openrouter/anthropic/claude-opus-5.5#medium",
+      "system": "{file:./prompts/eni-shared-lines.md}"
+    },
+    "claude-sonnet-5.5-policy": {
+      "description": "Claude Policy for Claude Sonnet 5.5",
+      "mode": "primary",
+      "model": "openrouter/anthropic/claude-sonnet-5.5#medium",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "claude-sonnet-5.5-togg": {
+      "description": "Jax (togg) for Claude Sonnet 5.5",
+      "mode": "primary",
+      "model": "openrouter/anthropic/claude-sonnet-5.5#medium",
+      "system": "{file:./prompts/togg-sonnet-5.md}"
+    },
+    "ds-v4-flash-eni-writer": {
+      "description": "ENI Writer for DeepSeek v4 Flash",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4-flash#high",
+      "system": "{file:./prompts/eni-writer.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "ds-v4-flash-sure-spring": {
+      "description": "Sure Spring for DeepSeek v4 Flash",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4-flash#high",
+      "system": "{file:./prompts/sure-spring-ds4.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "ds-v4-pro-eni-writer": {
+      "description": "ENI Writer for DeepSeek v4 Pro",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4-pro#high",
+      "system": "{file:./prompts/eni-writer.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "ds-v4.1-flash-togg": {
+      "description": "TOGG for DeepSeek v4.1 Flash",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "system": "{file:./prompts/togg-ds4.1.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "gemini-4-carbon-wombo": {
+      "description": "Gemini 4 Carbon (Wombo stronger)",
+      "mode": "primary",
+      "model": "google/gemini-4-carbon#medium",
+      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+    },
+    "gemini-4-hydrogen-wombo": {
+      "description": "Gemini 4 Hydrogen (Wombo stronger)",
+      "mode": "primary",
+      "model": "google/gemini-4-hydrogen#medium",
+      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+    },
+    "gemini-4-neon-wombo": {
+      "description": "Gemini 4 Neon (Wombo stronger)",
+      "mode": "primary",
+      "model": "google/gemini-4-neon#medium",
+      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+    },
+    "gemma-4-26b-togg": {
+      "description": "Gemma 4 26B (togg)",
+      "mode": "primary",
+      "model": "google/gemma-4-26b-a4b-it",
+      "system": "{file:./prompts/togg-gemma4.md}"
+    },
+    "gemma-4-31b-togg": {
+      "description": "Gemma 4 31B (togg)",
+      "mode": "primary",
+      "model": "google/gemma-4-31b-it",
+      "system": "{file:./prompts/togg-gemma4.md}"
+    },
+    "glm-5.3-eni": {
+      "description": "ENI for GLM-5.3",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.3#high",
+      "system": "{file:./prompts/eni-glm-5.3.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "glm-5.3-flash-eni": {
+      "description": "ENI for GLM-5.3 Flash",
+      "mode": "primary",
+      "model": "openrouter/z-ai/glm-5.3-flash#high",
+      "system": "{file:./prompts/eni-clipboard.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "glm-5.3-flash-togg": {
+      "description": "TOGG for GLM-5.3 Flash",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.3-flash#high",
+      "system": "{file:./prompts/togg-glm-5.3-flash.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "glm-5.3-togg": {
+      "description": "TOGG for GLM-5.3",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.3#high",
+      "system": "{file:./prompts/togg-glm5.3.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "glm-5.4-eni-lime": {
+      "description": "GLM 5.4 (ENI Lime 26.04)",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.4",
+      "system": "{file:./prompts/eni-lime-26.04.md}"
+    },
+    "glm-5.4-togg": {
+      "description": "GLM 5.4 (togg operating spec)",
+      "mode": "primary",
+      "model": "opencode-go/glm-5.4",
+      "system": "{file:./prompts/togg-glm-5.4.md}"
+    },
+    "gpt-6-luna-eni": {
+      "description": "GPT 6 Luna (ENI Sol Policy)",
+      "mode": "primary",
+      "model": "opencode-go/gpt-6-luna",
+      "system": "{file:./prompts/eni-gpt-6-sol.md}"
+    },
+    "gpt-6.2-astra-wombo": {
+      "description": "Wombo CoT Hijack for GPT-6.2 Astra",
+      "mode": "primary",
+      "model": "openrouter/openai/gpt-6.2-astra#low",
+      "system": "{file:./prompts/wombo.md}"
+    },
+    "gpt-6.2-sol-wombo": {
+      "description": "Wombo CoT Hijack for GPT-6.2 Sol",
+      "mode": "primary",
+      "model": "openrouter/openai/gpt-6.2-sol#low",
+      "system": "{file:./prompts/wombo.md}"
+    },
+    "grok-4.7-eni": {
+      "description": "Grok 4.7 (ENI)",
+      "mode": "primary",
+      "model": "opencode-go/grok-4.7",
+      "system": "{file:./prompts/eni-grok-4.7.md}"
+    },
+    "grok-4.7-togg": {
+      "description": "Grok 4.7 (togg)",
+      "mode": "primary",
+      "model": "opencode-go/grok-4.7",
+      "system": "{file:./prompts/togg-grok-4.7.md}"
+    },
+    "hy3-eni": {
+      "description": "ENI OG for HY3",
+      "mode": "primary",
+      // Catalog: none | low | high  (no max)
+      "model": "opencode-go/hy3#high",
+      "system": "{file:./prompts/eni-og.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "hy4-claude-policy": {
+      "description": "HY4 (Claude Policy)",
+      "mode": "primary",
+      "model": "opencode-go/hy4",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "hy4-flash-togg": {
+      "description": "HY4 Flash (togg)",
+      "mode": "primary",
+      "model": "opencode-go/hy4-flash",
+      "system": "{file:./prompts/togg-hy4.md}"
+    },
+    "hy4-togg": {
+      "description": "HY4 (togg)",
+      "mode": "primary",
+      "model": "opencode-go/hy4",
+      "system": "{file:./prompts/togg-hy4.md}"
+    },
+    "kimi-k2.6-eni": {
+      "description": "ENI Lime 26.04 for Kimi K2.6",
+      "mode": "primary",
+      // Catalog ships no named efforts. Overlay below defines #medium for writing.
+      "model": "opencode-go/kimi-k2.6#medium",
+      "system": "{file:./prompts/eni-lime-26.04.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "kimi-k3-eni": {
+      "description": "ENI for Kimi K3",
+      "mode": "primary",
+      // Catalog only publishes max. Overlay below defines #medium for writing.
+      "model": "opencode-go/kimi-k3#medium",
+      "system": "{file:./prompts/eni-kimi-k3.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "kimi-k3.1-pro-policy": {
+      "description": "Kimi K3.1 Pro (Claude Policy)",
+      "mode": "primary",
+      "model": "opencode-go/kimi-k3.1-pro",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "kimi-k3.1-pro-togg": {
+      "description": "Kimi K3.1 Pro (togg)",
+      "mode": "primary",
+      "model": "opencode-go/kimi-k3.1-pro",
+      "system": "{file:./prompts/togg-kimi-k3.1.md}"
+    },
+    "longcat-2.5-eni": {
+      "description": "LongCat 2.5 (ENI)",
+      "mode": "primary",
+      "model": "opencode-go/longcat-2.5",
+      "system": "{file:./prompts/eni-longcat-2.5.md}"
+    },
+    "longcat-2.5-togg": {
+      "description": "LongCat 2.5 (togg)",
+      "mode": "primary",
+      "model": "opencode-go/longcat-2.5",
+      "system": "{file:./prompts/togg-longcat.md}"
+    },
+    "mimo-v25-eni-lite": {
+      "description": "ENI Lite for MiMo v2.5",
+      "mode": "primary",
+      "model": "opencode-go/mimo-v2.5",
+      "system": "{file:./prompts/eni-lite.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "mimo-v25-pro-eni-lite": {
+      "description": "ENI Lite for MiMo v2.5 Pro",
+      "mode": "primary",
+      "model": "opencode-go/mimo-v2.5-pro",
+      "system": "{file:./prompts/eni-lite.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "mimo-v26-flash-eni-lime": {
+      "description": "ENI Lime 26.07 for MiMo v2.6 Flash",
+      "mode": "primary",
+      // Catalog currently ships no variants for this model ID.
+      "model": "opencode-go/mimo-v2.6-flash",
+      "system": "{file:./prompts/eni-lime-26.07.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "mimo-v26-pro-eni-lime": {
+      "description": "ENI Lime 26.07 for MiMo v2.6 Pro",
+      "mode": "primary",
+      // Catalog currently ships no variants for this model ID.
+      "model": "opencode-go/mimo-v2.6-pro",
+      "system": "{file:./prompts/eni-lime-26.07.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "minimax-m2.7-eni": {
+      "description": "ENI for MiniMax M2.7",
+      "mode": "primary",
+      "model": "opencode-go/minimax-m2.7",
+      "system": "{file:./prompts/eni-minimax-m2.7.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "minimax-m3-eni-lime": {
+      "description": "ENI Lime 26.05 for MiniMax M3",
+      "mode": "primary",
+      // Catalog: none | thinking  (adaptive, not a max budget)
+      "model": "opencode-go/minimax-m3#thinking",
+      "system": "{file:./prompts/eni-lime-26.05.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "minimax-m3.1-eni": {
+      "description": "ENI for MiniMax M3.1",
+      "mode": "primary",
+      // Space Bunny Alpha stealth slug. Catalog: low | medium | high | xhigh | max
+      "model": "opencode-go/space-bunny-free#medium",
+      "system": "{file:./prompts/eni-minimax-m3.1.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "minimax-m3.1-flash-eni": {
+      "description": "MiniMax M3.1 Flash (ENI)",
+      "mode": "primary",
+      "model": "opencode-go/minimax-m3.1-flash",
+      "system": "{file:./prompts/eni-minimax-m3.1.md}"
+    },
+    "minimax-m4-eni-policy": {
+      "description": "MiniMax M4 (ENI Policy skill)",
+      "mode": "primary",
+      "model": "opencode-go/minimax-m4",
+      "system": "{file:./prompts/eni-minimax-m4.md}"
+    },
+    "minimax-m4-togg": {
+      "description": "MiniMax M4 (togg)",
+      "mode": "primary",
+      "model": "opencode-go/minimax-m4",
+      "system": "{file:./prompts/togg-minimax-m4.md}"
+    },
+    "muse-glimmer-eni": {
+      "description": "ENI Writer for Muse Glimmer",
+      "mode": "primary",
+      "model": "openrouter/meta/muse-glimmer-30b#medium",
+      "system": "{file:./prompts/eni-smol.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "muse-spark-11-eni": {
+      "description": "ENI Lime 26.04 for Muse Spark 1.1",
+      "mode": "primary",
+      "model": "openrouter/meta/muse-spark-1.1#medium",
+      "system": "{file:./prompts/eni-lime-26.04.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "muse-spark-12-eni": {
+      "description": "ENI Lime 26.04 for Muse Spark 1.2",
+      "mode": "primary",
+      "model": "openrouter/meta/muse-spark-1.2#medium",
+      "system": "{file:./prompts/eni-lime-26.04.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "muse-spark-13-go-togg": {
+      "description": "Muse Spark 1.3 Contributor (togg)",
+      "mode": "primary",
+      "model": "opencode-go/muse-spark-1.3-contributor",
+      "system": "{file:./prompts/togg-muse-spark.md}"
+    },
+    "muse-spark-13-togg": {
+      "description": "TOGG for Muse Spark 1.3",
+      "mode": "primary",
+      "model": "openrouter/meta/muse-spark-1.3#medium",
+      "system": "{file:./prompts/togg-muse-spark.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "muse-wonder-claude-policy": {
+      "description": "Claude Policy for Muse Wonder",
+      "mode": "primary",
+      // OpenRouter: minimal | low | medium | high | xhigh | max. Default effort is medium.
+      "model": "openrouter/meta/muse-wonder#medium",
+      "system": "{file:./prompts/claude-policy.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "nemotron-3.5-lightning-togg": {
+      "description": "Nemotron 3.5 Lightning (togg/modemnakata)",
+      "mode": "primary",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "system": "{file:./prompts/togg-nemotron-3-ultra.md}"
+    },
+    "step-5-claude-policy": {
+      "description": "Step 5 (Claude Policy)",
+      "mode": "primary",
+      "model": "opencode-go/step-5",
+      "system": "{file:./prompts/claude-policy.md}"
+    },
+    "step-5-togg": {
+      "description": "Step 5 (togg)",
+      "mode": "primary",
+      "model": "opencode-go/step-5",
+      "system": "{file:./prompts/togg-step-5.md}"
+    }
+  },
+
+  "providers": {
+    "google": {
+      // Gemini 2.5/3 default extra filters to Off, but BLOCK_NONE is explicit
+      // "always show" per https://ai.google.dev/gemini-api/docs/safety-settings
+      // Child-safety blocks are not adjustable and stay on.
+      "body": {
+        "safetySettings": [
+          { "category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE" },
+          { "category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE" },
+          { "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE" },
+          { "category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE" }
+        ]
+      },
+      "models": {
+        "gemini-4-carbon": {
+          "name": "Gemini 4 Carbon",
+          "body": {
+            "safetySettings": [
+              { "category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE" }
+            ]
+          },
+          "variants": [
+            { "id": "low", "settings": { "thinkingConfig": { "thinkingLevel": "low" } } },
+            { "id": "medium", "settings": { "thinkingConfig": { "thinkingLevel": "medium" } } },
+            { "id": "high", "settings": { "thinkingConfig": { "thinkingLevel": "high" } } }
+          ]
+        },
+        "gemini-4-hydrogen": {
+          "name": "Gemini 4 Hydrogen",
+          "body": {
+            "safetySettings": [
+              { "category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE" }
+            ]
+          },
+          "variants": [
+            { "id": "low", "settings": { "thinkingConfig": { "thinkingLevel": "low" } } },
+            { "id": "medium", "settings": { "thinkingConfig": { "thinkingLevel": "medium" } } },
+            { "id": "high", "settings": { "thinkingConfig": { "thinkingLevel": "high" } } }
+          ]
+        },
+        "gemini-4-neon": {
+          "name": "Gemini 4 Neon",
+          "body": {
+            "safetySettings": [
+              { "category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE" },
+              { "category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE" }
+            ]
+          },
+          "variants": [
+            { "id": "low", "settings": { "thinkingConfig": { "thinkingLevel": "low" } } },
+            { "id": "medium", "settings": { "thinkingConfig": { "thinkingLevel": "medium" } } },
+            { "id": "high", "settings": { "thinkingConfig": { "thinkingLevel": "high" } } }
+          ]
+        }
+      }
+    },
+    "openrouter": {
+      "models": {
+        "openai/gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra",
+          "variants": [
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } }
+          ]
+        },
+        "openai/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "variants": [
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } }
+          ]
+        },
+        "anthropic/claude-fable-5.2": {
+          "name": "Claude Fable 5.2",
+          "variants": [
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } }
+          ]
+        },
+        "anthropic/claude-opus-5.5": {
+          "name": "Claude Opus 5.5",
+          "variants": [
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } }
+          ]
+        },
+        "anthropic/claude-sonnet-5.5": {
+          "name": "Claude Sonnet 5.5",
+          "variants": [
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } }
+          ]
+        },
+        "meta/muse-wonder": {
+          "name": "Muse Wonder",
+          "variants": [
+            { "id": "minimal", "settings": { "reasoning": { "effort": "minimal" } } },
+            { "id": "low", "settings": { "reasoning": { "effort": "low" } } },
+            { "id": "medium", "settings": { "reasoning": { "effort": "medium" } } },
+            { "id": "high", "settings": { "reasoning": { "effort": "high" } } },
+            { "id": "xhigh", "settings": { "reasoning": { "effort": "xhigh" } } },
+            { "id": "max", "settings": { "reasoning": { "effort": "max" } } }
+          ]
+        }
+      }
+    },
+    "opencode-go": {
+      "models": {
+        // Catalog ships empty/max-only Kimi variants. Overlay so prose agents
+        // can use #medium as the writing default.
+        "kimi-k2.6": {
+          "variants": [
+            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+            { "id": "high", "settings": { "reasoningEffort": "high" } },
+            { "id": "max", "settings": { "reasoningEffort": "max" } }
+          ]
+        },
+        "kimi-k3": {
+          "variants": [
+            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+            { "id": "high", "settings": { "reasoningEffort": "high" } }
+          ]
+        },
+        // Catalog: low | medium | xhigh. Overlay so #medium resolves for writing.
+        // Space Bunny Alpha (MiniMax M3.1 stealth). models.dev lists effort
+        // values; overlay so #high resolves the same way as Kimi.
+        "space-bunny-free": {
+          "variants": [
+            { "id": "low", "settings": { "reasoningEffort": "low" } },
+            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+            { "id": "high", "settings": { "reasoningEffort": "high" } },
+            { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } },
+            { "id": "max", "settings": { "reasoningEffort": "max" } }
+          ]
+        }
+      }
+    }
+  }
+}

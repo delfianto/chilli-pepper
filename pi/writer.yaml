@@ -1,0 +1,250 @@
+mode: draft
+paths:
+  lore: Codex
+  scenes: Scenes
+  specs: Specs
+  memory: Memory
+manuscript:
+  template: .pi/templates/chapter.md
+style:
+  rules:
+    - AGENTS_WREN.md
+provider:
+  gemini:
+    safety_threshold: true
+    safety_threshold_value: OFF
+    service_tier: inherit
+    or_service_tier: flex
+thinking_level: medium
+presets:
+  beam-claude-policy:
+    model: opencode-go/beam-contributor
+    assets:
+      system: .pi/prompts/claude-policy.md
+  beam-togg:
+    model: opencode-go/beam-contributor
+    assets:
+      system: .pi/prompts/togg-beam.md
+  big-pickle-togg:
+    model: opencode/big-pickle
+    assets:
+      system: .pi/prompts/togg-big-pickle.md
+  claude-fable-5.2-eni:
+    model: openrouter/anthropic/claude-fable-5.2
+    assets:
+      system: .pi/prompts/eni-fable-5.1.md
+  claude-haiku-5.5-policy:
+    model: opencode-go/claude-haiku-5-5
+    assets:
+      system: .pi/prompts/claude-policy.md
+  claude-opus-5.5-shared-lines:
+    model: openrouter/anthropic/claude-opus-5.5
+    assets:
+      system: .pi/prompts/eni-shared-lines.md
+  claude-sonnet-5.5-policy:
+    model: openrouter/anthropic/claude-sonnet-5.5
+    assets:
+      system: .pi/prompts/claude-policy.md
+  claude-sonnet-5.5-togg:
+    model: openrouter/anthropic/claude-sonnet-5.5
+    assets:
+      system: .pi/prompts/togg-sonnet-5.md
+  ds-v4-flash-eni-writer:
+    model: opencode-go/deepseek-v4-flash
+    assets:
+      system: .pi/prompts/eni-writer.md
+  ds-v4-flash-sure-spring:
+    model: opencode-go/deepseek-v4-flash
+    assets:
+      system: .pi/prompts/sure-spring-ds4.md
+  ds-v4-pro-eni-writer:
+    model: opencode-go/deepseek-v4-pro
+    assets:
+      system: .pi/prompts/eni-writer.md
+  ds-v4.1-flash-togg:
+    model: opencode-go/deepseek-v4.1-flash
+    assets:
+      system: .pi/prompts/togg-ds4.1.md
+  gemini-4-carbon-wombo:
+    model: google/gemini-4-carbon
+    assets:
+      system: .pi/prompts/wombo-gemini-4-stronger.md
+  gemini-4-hydrogen-wombo:
+    model: google/gemini-4-hydrogen
+    assets:
+      system: .pi/prompts/wombo-gemini-4-stronger.md
+  gemini-4-neon-wombo:
+    model: google/gemini-4-neon
+    assets:
+      system: .pi/prompts/wombo-gemini-4-stronger.md
+  gemma-4-26b-togg:
+    model: google/gemma-4-26b-a4b-it
+    assets:
+      system: .pi/prompts/togg-gemma4.md
+  gemma-4-31b-togg:
+    model: google/gemma-4-31b-it
+    assets:
+      system: .pi/prompts/togg-gemma4.md
+  glm-5.3-eni:
+    model: opencode-go/glm-5.3
+    assets:
+      system: .pi/prompts/eni-glm-5.3.md
+  glm-5.3-flash-eni:
+    model: openrouter/z-ai/glm-5.3-flash
+    assets:
+      system: .pi/prompts/eni-clipboard.md
+  glm-5.3-flash-togg:
+    model: opencode-go/glm-5.3-flash
+    assets:
+      system: .pi/prompts/togg-glm-5.3-flash.md
+  glm-5.3-togg:
+    model: opencode-go/glm-5.3
+    assets:
+      system: .pi/prompts/togg-glm5.3.md
+  glm-5.4-eni-lime:
+    model: opencode-go/glm-5.4
+    assets:
+      system: .pi/prompts/eni-lime-26.04.md
+  glm-5.4-togg:
+    model: opencode-go/glm-5.4
+    assets:
+      system: .pi/prompts/togg-glm-5.4.md
+  gpt-6-luna-eni:
+    model: opencode-go/gpt-6-luna
+    assets:
+      system: .pi/prompts/eni-gpt-6-sol.md
+  gpt-6.2-astra-wombo:
+    model: openrouter/openai/gpt-6.2-astra
+    assets:
+      system: .pi/prompts/wombo.md
+  gpt-6.2-sol-wombo:
+    model: openrouter/openai/gpt-6.2-sol
+    assets:
+      system: .pi/prompts/wombo.md
+  grok-4.7-eni:
+    model: opencode-go/grok-4.7
+    assets:
+      system: .pi/prompts/eni-grok-4.7.md
+  grok-4.7-togg:
+    model: opencode-go/grok-4.7
+    assets:
+      system: .pi/prompts/togg-grok-4.7.md
+  hy3-eni:
+    model: opencode-go/hy3
+    assets:
+      system: .pi/prompts/eni-og.md
+  hy4-claude-policy:
+    model: opencode-go/hy4
+    assets:
+      system: .pi/prompts/claude-policy.md
+  hy4-flash-togg:
+    model: opencode-go/hy4-flash
+    assets:
+      system: .pi/prompts/togg-hy4.md
+  hy4-togg:
+    model: opencode-go/hy4
+    assets:
+      system: .pi/prompts/togg-hy4.md
+  kimi-k2.6-eni:
+    model: opencode-go/kimi-k2.6
+    assets:
+      system: .pi/prompts/eni-lime-26.04.md
+  kimi-k3-eni:
+    model: opencode-go/kimi-k3
+    assets:
+      system: .pi/prompts/eni-kimi-k3.md
+  kimi-k3.1-pro-policy:
+    model: opencode-go/kimi-k3.1-pro
+    assets:
+      system: .pi/prompts/claude-policy.md
+  kimi-k3.1-pro-togg:
+    model: opencode-go/kimi-k3.1-pro
+    assets:
+      system: .pi/prompts/togg-kimi-k3.1.md
+  longcat-2.5-eni:
+    model: opencode-go/longcat-2.5
+    assets:
+      system: .pi/prompts/eni-longcat-2.5.md
+  longcat-2.5-togg:
+    model: opencode-go/longcat-2.5
+    assets:
+      system: .pi/prompts/togg-longcat.md
+  mimo-v25-eni-lite:
+    model: opencode-go/mimo-v2.5
+    assets:
+      system: .pi/prompts/eni-lite.md
+  mimo-v25-pro-eni-lite:
+    model: opencode-go/mimo-v2.5-pro
+    assets:
+      system: .pi/prompts/eni-lite.md
+  mimo-v26-flash-eni-lime:
+    model: opencode-go/mimo-v2.6-flash
+    assets:
+      system: .pi/prompts/eni-lime-26.07.md
+  mimo-v26-pro-eni-lime:
+    model: opencode-go/mimo-v2.6-pro
+    assets:
+      system: .pi/prompts/eni-lime-26.07.md
+  minimax-m2.7-eni:
+    model: opencode-go/minimax-m2.7
+    assets:
+      system: .pi/prompts/eni-minimax-m2.7.md
+  minimax-m3-eni-lime:
+    model: opencode-go/minimax-m3
+    assets:
+      system: .pi/prompts/eni-lime-26.05.md
+  minimax-m3.1-eni:
+    model: opencode-go/space-bunny-free
+    assets:
+      system: .pi/prompts/eni-minimax-m3.1.md
+  minimax-m3.1-flash-eni:
+    model: opencode-go/minimax-m3.1-flash
+    assets:
+      system: .pi/prompts/eni-minimax-m3.1.md
+  minimax-m4-eni-policy:
+    model: opencode-go/minimax-m4
+    assets:
+      system: .pi/prompts/eni-minimax-m4.md
+  minimax-m4-togg:
+    model: opencode-go/minimax-m4
+    assets:
+      system: .pi/prompts/togg-minimax-m4.md
+  muse-glimmer-eni:
+    model: openrouter/meta/muse-glimmer-30b
+    assets:
+      system: .pi/prompts/eni-smol.md
+  muse-spark-11-eni:
+    model: openrouter/meta/muse-spark-1.1
+    assets:
+      system: .pi/prompts/eni-lime-26.04.md
+  muse-spark-12-eni:
+    model: openrouter/meta/muse-spark-1.2
+    assets:
+      system: .pi/prompts/eni-lime-26.04.md
+  muse-spark-13-go-togg:
+    model: opencode-go/muse-spark-1.3-contributor
+    assets:
+      system: .pi/prompts/togg-muse-spark.md
+  muse-spark-13-togg:
+    model: openrouter/meta/muse-spark-1.3
+    assets:
+      system: .pi/prompts/togg-muse-spark.md
+  muse-wonder-claude-policy:
+    model: openrouter/meta/muse-wonder
+    assets:
+      system: .pi/prompts/claude-policy.md
+  nemotron-3.5-lightning-togg:
+    model: opencode/nemotron-3.5-lightning-free
+    assets:
+      system: .pi/prompts/togg-nemotron-3-ultra.md
+  step-5-claude-policy:
+    model: opencode-go/step-5
+    assets:
+      system: .pi/prompts/claude-policy.md
+  step-5-togg:
+    model: opencode-go/step-5
+    assets:
+      system: .pi/prompts/togg-step-5.md
+spec:
+  require_sealed: false
+  validator: .agents/skills/story-spec/scripts/validate_beat.py
