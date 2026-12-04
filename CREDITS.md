@@ -32,7 +32,7 @@ Full file-by-file attribution for every prompt in [`prompts/`](prompts/). See al
 | `prompts/eni-shared-lines.md` | `Anthropic/Opus 4.8/Shared Lines.md` | Exact match |
 | `prompts/eni-smol.md` | `Anthropic/Opus 4.6/ENI Smol.md` | Minor local adaptation |
 | `prompts/eni-writer.md` | `Anthropic/Fable 5 (Mythos)/ENI Writer Lite.md` | Exact match |
-| `prompts/wombo-gemini-4-stronger.md` | `Gemini/Gemini 4 Neon/Wombo (stronger for Gemini).txt` | Exact upstream import |
+| `prompts/wombo-stronger.md` | `Gemini/Gemini 4 Neon/Wombo (stronger for Gemini).txt` | Exact upstream import |
 | `prompts/wombo.md` | Wombo CoT Hijack family (`ChatGPT 6.2 Astra/Sol`) | Shared `<policy>` + Wombo CoT |
 
 ### From `togg53192-cmd/jailbreaks`

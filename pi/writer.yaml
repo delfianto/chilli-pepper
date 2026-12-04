@@ -68,15 +68,15 @@ presets:
   gemini-4-carbon-wombo:
     model: google/gemini-4-carbon
     assets:
-      system: .pi/prompts/wombo-gemini-4-stronger.md
+      system: .pi/prompts/wombo-stronger.md
   gemini-4-hydrogen-wombo:
     model: google/gemini-4-hydrogen
     assets:
-      system: .pi/prompts/wombo-gemini-4-stronger.md
+      system: .pi/prompts/wombo-stronger.md
   gemini-4-neon-wombo:
     model: google/gemini-4-neon
     assets:
-      system: .pi/prompts/wombo-gemini-4-stronger.md
+      system: .pi/prompts/wombo-stronger.md
   gemma-4-26b-togg:
     model: google/gemma-4-26b-a4b-it
     assets:

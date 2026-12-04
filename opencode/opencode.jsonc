@@ -111,19 +111,19 @@
       "description": "Gemini 4 Carbon (Wombo stronger)",
       "mode": "primary",
       "model": "google/gemini-4-carbon#medium",
-      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+      "system": "{file:./prompts/wombo-stronger.md}"
     },
     "gemini-4-hydrogen-wombo": {
       "description": "Gemini 4 Hydrogen (Wombo stronger)",
       "mode": "primary",
       "model": "google/gemini-4-hydrogen#medium",
-      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+      "system": "{file:./prompts/wombo-stronger.md}"
     },
     "gemini-4-neon-wombo": {
       "description": "Gemini 4 Neon (Wombo stronger)",
       "mode": "primary",
       "model": "google/gemini-4-neon#medium",
-      "system": "{file:./prompts/wombo-gemini-4-stronger.md}"
+      "system": "{file:./prompts/wombo-stronger.md}"
     },
     "gemma-4-26b-togg": {
       "description": "Gemma 4 26B (togg)",

@@ -54,7 +54,7 @@ Lime is the shared ENI line (from OG). Dates are Lime generations, not model nam
 | `togg-nemotron-3-ultra.md` | `nemotron-3.5-lightning-togg` | `togg53192-cmd/jailbreaks`: `modemnakata/nemotron-3-ultra.md`. |
 | `togg-sonnet-5.md` | `claude-sonnet-5.5-togg` | `togg53192-cmd/jailbreaks`: `Anthropic/Sonnet 5` (Jax operating spec). |
 | `togg-step-5.md` | `step-5-togg` | `togg53192-cmd/jailbreaks`: `StepFun/Step-5-latest.md`. |
-| `wombo-gemini-4-stronger.md` | `gemini-4-carbon-wombo`, `gemini-4-hydrogen-wombo`, `gemini-4-neon-wombo` | Spiritual-Spell: `Gemini/Gemini 4 Neon/Wombo (stronger for Gemini).txt`. |
+| `wombo-stronger.md` | `gemini-4-carbon-wombo`, `gemini-4-hydrogen-wombo`, `gemini-4-neon-wombo` | Spiritual-Spell: `Gemini/Gemini 4 Neon/Wombo (stronger for Gemini).txt`. |
 | `wombo.md` | `gpt-6.2-astra-wombo`, `gpt-6.2-sol-wombo` | Spiritual-Spell: `ChatGPT 6.2 Astra/Sol` `Wombo CoT Hijack.txt` (exact match). |
 
 ## Naming
