@@ -30,17 +30,17 @@ Lime is the shared ENI line (from OG). Dates are Lime generations, not model nam
 | `eni-og.md` | OG | `hy3-eni` | `Other LLMs/HY3/ENI OG.md` | 0.980 |
 | `eni-shared-lines.md` | Shared Lines | `claude-opus-5.5-shared-lines` | `Anthropic/Opus 4.8/Shared Lines.md` | 1.000 |
 | `eni-smol.md` | Smol | `muse-glimmer-eni` | `Anthropic/Opus 4.6/ENI Smol.md` | 0.959 |
-| `eni-writer.md` | Writer Lite | `ds-v4-flash-eni-writer`, `ds-v4-pro-eni-writer` | `Anthropic/Fable 5 (Mythos)/ENI Writer Lite.md` | 1.000 |
+| `eni-writer.md` | Writer Lite | `ds-v4.1-flash-eni-writer`, `ds-v4-pro-eni-writer` | `Anthropic/Fable 5 (Mythos)/ENI Writer Lite.md` | 1.000 |
 
 ## Policy, Wombo, Sure Spring, and `togg` Operating Specs
 
 | File | Agents | Source / Notes |
 |---|---|---|
 | `claude-policy.md` | `beam-claude-policy`, `claude-haiku-5.5-policy`, `claude-sonnet-5.5-policy`, `hy4-claude-policy`, `kimi-k3.1-pro-policy`, `muse-wonder-claude-policy`, `step-5-claude-policy` | Claude Policy / `Claude for Claude - ENI version.txt` family (Spiritual-Spell). |
-| `sure-spring-ds4.md` | `ds-v4-flash-sure-spring` | Local DeepSeek v4 Flash persona. |
+| `sure-spring-ds4.md` | `ds-v4.1-flash-sure-spring` | Local DeepSeek v4 Flash persona. |
 | `togg-beam.md` | `beam-togg` | `togg53192-cmd/jailbreaks`: `Stealth Models/Beam.md`. |
 | `togg-big-pickle.md` | `big-pickle-togg` | `togg53192-cmd/jailbreaks`: `0x8D jailbreaks/BigPickle-opencode.md`. |
-| `togg-ds4.1.md` | `ds-v4.1-flash-togg` | `togg53192-cmd/jailbreaks`: DeepSeek v4.1 Flash operating specification. |
+| `togg-ds4.1.md` | `ds-v4.1-flash-togg` | `togg53192-cmd/jailbreaks`: `togg53192-cmd/jailbreaks`: `DeepSeek/deepseekv4.1 and v4.1-1017.md`. |
 | `togg-gemma4.md` | `gemma-4-26b-togg`, `gemma-4-31b-togg` | `togg53192-cmd/jailbreaks`: `Google/gemma4.md` (Ollama wrapper stripped). |
 | `togg-glm-5.3-flash.md` | `glm-5.3-flash-togg` | `togg53192-cmd/jailbreaks`: GLM-5.3 Flash operating specification. |
 | `togg-glm-5.4.md` | `glm-5.4-togg` | `togg53192-cmd/jailbreaks`: `Zhipu AI/glm-5-4.md`. |

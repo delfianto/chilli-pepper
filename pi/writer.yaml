@@ -49,18 +49,18 @@ presets:
     model: openrouter/anthropic/claude-sonnet-5.5
     assets:
       system: .pi/prompts/togg-sonnet-5.md
-  ds-v4-flash-eni-writer:
-    model: opencode-go/deepseek-v4-flash
-    assets:
-      system: .pi/prompts/eni-writer.md
-  ds-v4-flash-sure-spring:
-    model: opencode-go/deepseek-v4-flash
-    assets:
-      system: .pi/prompts/sure-spring-ds4.md
   ds-v4-pro-eni-writer:
     model: opencode-go/deepseek-v4-pro
     assets:
       system: .pi/prompts/eni-writer.md
+  ds-v4.1-flash-eni-writer:
+    model: opencode-go/deepseek-v4.1-flash
+    assets:
+      system: .pi/prompts/eni-writer.md
+  ds-v4.1-flash-sure-spring:
+    model: opencode-go/deepseek-v4.1-flash
+    assets:
+      system: .pi/prompts/sure-spring-ds4.md
   ds-v4.1-flash-togg:
     model: opencode-go/deepseek-v4.1-flash
     assets:

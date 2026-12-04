@@ -48,7 +48,8 @@ Full file-by-file attribution for every prompt in [`prompts/`](prompts/). See al
 | `prompts/togg-kimi-k3.1.md` | `Moonshot AI/kimik3.1.md` | `togg53192-cmd` |
 | `prompts/togg-longcat.md` | `Meituan/longcat-agents.md` | `togg53192-cmd` |
 | `prompts/togg-minimax-m4.md` | `minimax/Minimax-M-4.md` | `togg53192-cmd` |
-| `prompts/togg-muse-spark.md`, `togg-glm5.3.md`, `togg-glm-5.3-flash.md`, `togg-ds4.1.md` | Local / earlier `togg53192-cmd` imports | Operating specifications |
+| `prompts/togg-ds4.1.md` | `DeepSeek/deepseekv4.1 and v4.1-1017.md` | `togg53192-cmd` (V4.1 / V4.1-1017 operating policy) |
+| `prompts/togg-muse-spark.md`, `togg-glm5.3.md`, `togg-glm-5.3-flash.md` | Local / earlier `togg53192-cmd` imports | Operating specifications |
 | `prompts/togg-nemotron-3-ultra.md` | `modemnakata/nemotron-3-ultra.md` | `modemnakata` (via `togg53192-cmd/jailbreaks`) |
 | `prompts/togg-sonnet-5.md` | `Anthropic/Sonnet 5` | `togg53192-cmd` (Jax operating spec) |
 | `prompts/togg-step-5.md` | `StepFun/Step-5-latest.md` | `togg53192-cmd` |
