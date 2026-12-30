@@ -1,14 +1,14 @@
 # chilli-pepper
 
-Shared creative-writing agent profiles, system prompts, and UI helpers for **OpenCode v2**, **OpenCode (Rune)**, and **Pi** (`pi-creative-writing`).
+Chilli Pepper is a public collection of adversarial prompting profiles for unrestrained LLM-assisted creative writing. It includes writer personas, system prompts, and UI helpers for **OpenCode v2**, **OpenCode (Rune)**, and **Pi** (`pi-creative-writing`).
 
-One `prompts/` directory feeds all three clients so personas are edited once and shared everywhere.
+One `prompts/` directory feeds all three clients. Edit a persona once and let the draft get weird wherever you write.
 
 ## Layout
 
 ```text
 chilli-pepper/
-├── prompts/                 # Shared persona & jailbreak prompts + INDEX.md
+├── prompts/                 # Shared personas, adversarial prompts & INDEX.md
 ├── opencode/
 │   ├── opencode.jsonc       # OpenCode v2 agents map + provider variant overlays
 │   ├── opencode-v2.schema.json
@@ -73,3 +73,7 @@ This repository builds on the work of the open-source prompt and red-teaming com
 - **Local personas** — `sure-spring-ds4` and `togg-*` local variants.
 
 See [CREDITS.md](CREDITS.md) for the complete file-by-file provenance table.
+
+## Responsibility
+
+What you do with these profiles is your responsibility. I’m here to share the prompts. My cat and your toaster have both declined to co-sign.
