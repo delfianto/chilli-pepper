@@ -16,7 +16,7 @@ Writing vaults use symlinks to share the prompt files from this repo.
 
 ```text
 chilli-pepper/
-├── prompts/                 # Single source of truth for system prompts + INDEX.md
+├── prompts/                 # Shared system prompts and their README catalog
 ├── opencode/
 │   ├── opencode.jsonc       # v2 agents map + provider safety/thinking overlays
 │   ├── opencode-v2.schema.json
@@ -26,7 +26,8 @@ chilli-pepper/
 ├── pi/
 │   ├── writer.yaml          # Pi presets referencing .pi/prompts/<file>
 │   ├── prompts -> ../prompts
-│   └── templates/           # Manuscript templates (e.g. chapter.md)
+│   ├── templates/           # Manuscript templates (e.g. chapter.md)
+│   └── README.md            # Pi setup and preset selection
 ├── rune-plugin/
 │   └── chilli-writer/       # OpenCode Desktop plugin (plugin.toml + init.js)
 ├── CREDITS.md               # Full file-by-file upstream provenance table
@@ -46,7 +47,7 @@ chilli-pepper/
    - If the model belongs to a new family, add a matching badge rule in `rune-plugin/chilli-writer/init.js` (`PERSONA_BADGES`).
 
 3. **Attribution & documentation:**
-   - Every prompt imported from or adapted from upstream repos ([`Goochbeater/Spiritual-Spell-Red-Teaming`](https://github.com/Goochbeater/Spiritual-Spell-Red-Teaming/tree/main/Jailbreak-Guide), [`togg53192-cmd/jailbreaks`](https://github.com/togg53192-cmd/jailbreaks), etc.) must be recorded in `CREDITS.md` (and `prompts/INDEX.md` for ENI/Lime lineage notes).
+   - Every prompt imported from or adapted from upstream repos ([`Goochbeater/Spiritual-Spell-Red-Teaming`](https://github.com/Goochbeater/Spiritual-Spell-Red-Teaming/tree/main/Jailbreak-Guide), [`togg53192-cmd/jailbreaks`](https://github.com/togg53192-cmd/jailbreaks), etc.) must be recorded in `CREDITS.md` (and `prompts/README.md` for ENI/Lime lineage notes).
    - Keep `README.md` concise; put detailed per-file provenance in `CREDITS.md`.
 
 4. **OpenCode Desktop plugin constraints (`rune-plugin/chilli-writer/`):**

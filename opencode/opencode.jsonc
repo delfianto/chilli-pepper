@@ -2,7 +2,7 @@
   "$schema": "./opencode-v2.schema.json",
 
   // Native OpenCode v2 agent map.
-  // System prompts live under .opencode/prompts/ (see prompts/INDEX.md) and are
+  // System prompts live under .opencode/prompts/ (see prompts/README.md) and are
   // interpolated via {file:...} relative to this config file. Do not put writer
   // agents back in .opencode/agents/ or they will register twice.
   //

@@ -1,6 +1,6 @@
 # Credits & Provenance
 
-Full file-by-file attribution for every prompt in [`prompts/`](prompts/). See also [`prompts/INDEX.md`](prompts/INDEX.md) for persona lineage notes.
+Full file-by-file attribution for every prompt in [`prompts/`](prompts/). See also the [prompt catalog](prompts/README.md) for persona lineage notes.
 
 ## Upstream Repositories
 

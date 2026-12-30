@@ -8,7 +8,7 @@ One `prompts/` directory feeds both OpenCode and Pi. Edit a persona once and let
 
 ```text
 chilli-pepper/
-├── prompts/                 # Shared personas, adversarial prompts & INDEX.md
+├── prompts/                 # Shared personas, adversarial prompts & their README catalog
 ├── opencode/
 │   ├── opencode.jsonc       # OpenCode v2 agents map + provider variant overlays
 │   ├── opencode-v2.schema.json
@@ -17,7 +17,8 @@ chilli-pepper/
 ├── pi/
 │   ├── writer.yaml          # Pi creative-writing presets + provider settings
 │   ├── prompts -> ../prompts
-│   └── templates/           # Chapter & manuscript templates
+│   ├── templates/           # Chapter & manuscript templates
+│   └── README.md            # Pi setup and preset selection
 ├── rune-plugin/
 │   └── chilli-writer/       # OpenCode Desktop Psychoscript plugin (badges + panel)
 ├── CREDITS.md               # Full per-file provenance & upstream attribution
@@ -25,6 +26,8 @@ chilli-pepper/
 ```
 
 ## Integration
+
+See the [OpenCode guide](opencode/README.md), [Pi guide](pi/README.md), and [prompt catalog](prompts/README.md).
 
 ### 1. OpenCode v2 and Pi in an Obsidian vault
 

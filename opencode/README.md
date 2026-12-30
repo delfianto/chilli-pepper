@@ -17,4 +17,4 @@ opencode debug agents
 
 ## Prompts and credits
 
-See the [prompt catalog](../prompts/INDEX.md) for the shared personas and [credits](../CREDITS.md) for where they came from.
+See the [prompt catalog](../prompts/README.md) for the shared personas and [credits](../CREDITS.md) for where they came from.
