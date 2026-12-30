@@ -28,15 +28,15 @@ chilli-pepper/
 
 ### 1. OpenCode v2 and Pi in an Obsidian vault
 
-Create an Obsidian vault called **The Plot Shed** in your `Documents` folder. Open the same folder in Obsidian to edit your manuscript and in OpenCode or Pi to use the writing profiles. [Obsidian's guide to creating a vault](https://obsidian.md/help/vault)
+Use any Obsidian vault as your writing workspace. Open its folder in Obsidian to edit your manuscript and in OpenCode or Pi to use the writing profiles. [Obsidian vault guide](https://obsidian.md/help/vault)
 
-Clone Chilli Pepper outside the vault, then link the shared configuration into it. If you already have a checkout, point `chilli_pepper` at it and skip the clone.
+Clone Chilli Pepper outside the vault, then replace `/path/to/your/vault` with the vault’s actual path and run the links for your client. If you already have a checkout, point `chilli_pepper` at it and skip the clone.
 
 ```bash
 chilli_pepper="$HOME/chilli-pepper"
 git clone https://github.com/delfianto/chilli-pepper.git "$chilli_pepper"
 
-cd "$HOME/Documents/The Plot Shed" || exit 1
+cd "/path/to/your/vault" || exit 1
 mkdir -p .opencode/skills .pi
 
 # OpenCode v2

@@ -10,7 +10,7 @@ Entry point for coding and writing agents working in `chilli-pepper`.
 - **Pi / `pi-creative-writing`** (`pi/`) — `writer.yaml` presets, provider settings, and chapter templates
 - **OpenCode Desktop** (`rune-plugin/chilli-writer/`) — optional Psychoscript JS plugin (`contract = "1.15"`) adding model-picker persona badges and a `/chilli` writer panel
 
-Writing vaults such as the README's example, `The Plot Shed`, use symlinks to share the prompt files from this repo.
+Writing vaults use symlinks to share the prompt files from this repo.
 
 ## Directory Layout
 
