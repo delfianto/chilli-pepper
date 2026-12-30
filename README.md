@@ -26,28 +26,38 @@ chilli-pepper/
 
 ## Integration
 
-### 1. OpenCode v2 & Pi (via symlinks in a writing vault)
+### 1. OpenCode v2 and Pi in an Obsidian vault
 
-From your vault root (e.g. `SpicyWriter`), symlink the shared configs into `.opencode/` and `.pi/`:
+Create an Obsidian vault called **The Plot Shed** in your `Documents` folder. Open the same folder in Obsidian to edit your manuscript and in OpenCode or Pi to use the writing profiles. [Obsidian's guide to creating a vault](https://obsidian.md/help/vault)
+
+Clone Chilli Pepper outside the vault, then link the shared configuration into it. If you already have a checkout, point `chilli_pepper` at it and skip the clone.
 
 ```bash
+chilli_pepper="$HOME/chilli-pepper"
+git clone https://github.com/delfianto/chilli-pepper.git "$chilli_pepper"
+
+cd "$HOME/Documents/The Plot Shed" || exit 1
+mkdir -p .opencode/skills .pi
+
 # OpenCode v2
-ln -sfn /path/to/chilli-pepper/prompts .opencode/prompts
-ln -sfn /path/to/chilli-pepper/opencode/opencode.jsonc .opencode/opencode.jsonc
-ln -sfn /path/to/chilli-pepper/opencode/opencode-v2.schema.json .opencode/opencode-v2.schema.json
-ln -sfn /path/to/chilli-pepper/opencode/skills/persona-style .opencode/skills/persona-style
+ln -s "$chilli_pepper/prompts" .opencode/prompts
+ln -s "$chilli_pepper/opencode/opencode.jsonc" .opencode/opencode.jsonc
+ln -s "$chilli_pepper/opencode/opencode-v2.schema.json" .opencode/opencode-v2.schema.json
+ln -s "$chilli_pepper/opencode/skills/persona-style" .opencode/skills/persona-style
 
 # Pi (pi-creative-writing)
-ln -sfn /path/to/chilli-pepper/prompts .pi/prompts
-ln -sfn /path/to/chilli-pepper/pi/writer.yaml .pi/writer.yaml
-ln -sfn /path/to/chilli-pepper/pi/templates .pi/templates
+ln -s "$chilli_pepper/prompts" .pi/prompts
+ln -s "$chilli_pepper/pi/writer.yaml" .pi/writer.yaml
+ln -s "$chilli_pepper/pi/templates" .pi/templates
 ```
 
-Verify OpenCode v2 resolution:
+Check that OpenCode can see the writing agents from the vault root.
 
 ```bash
 opencode debug agents
 ```
+
+Start with a chapter note and link it to a character sheet with `[[Mara Vale]]`. Put the scenes on a Canvas, add a timeline or a worldbuilding wiki, and see how deep the Obsidian rabbit hole goes. [Explore Obsidian](https://obsidian.md/) · [Explore Canvas](https://obsidian.md/canvas)
 
 ### 2. OpenCode Desktop
 
