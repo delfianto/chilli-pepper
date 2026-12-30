@@ -50,8 +50,8 @@ OpenRouter variants usually send `{ reasoning: { effort } }`. `opencode-go` usua
 Check live IDs:
 
 ```bash
-opencode2 models
-opencode2 debug agents
+opencode models
+opencode debug agents
 ```
 
 ## Prompt catalog
@@ -68,4 +68,4 @@ Dated Lime cuts (shared ENI line, from OG):
 
 ## v1
 
-`opencode` 1.x still reads `.opencode/agents/*.md`. These writer agents are native v2 (`agents` + `system`). Start them with `opencode2`.
+`opencode` 1.x still reads `.opencode/agents/*.md`. These writer agents use the v2 configuration format (`agents` + `system`). Run them with the `opencode` command from OpenCode 2. [OpenCode migration guide](https://opencode.ai/docs/migrate-v1/)

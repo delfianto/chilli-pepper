@@ -4,11 +4,11 @@ Entry point for coding and writing agents working in `chilli-pepper`.
 
 ## Purpose
 
-`chilli-pepper` is a shared creative-writing configuration repository providing one canonical set of writer personas and system prompts across three clients:
+`chilli-pepper` is a shared creative-writing configuration repository providing one canonical set of writer personas and system prompts for OpenCode and Pi:
 
 - **OpenCode v2** (`opencode/`) — `opencode.jsonc` agent definitions and provider variant overlays
 - **Pi / `pi-creative-writing`** (`pi/`) — `writer.yaml` presets, provider settings, and chapter templates
-- **OpenCode (Rune)** (`rune-plugin/chilli-writer/`) — Psychoscript JS plugin (`contract = "1.15"`) adding model-picker persona badges and a `/chilli` writer panel
+- **OpenCode Desktop** (`rune-plugin/chilli-writer/`) — optional Psychoscript JS plugin (`contract = "1.15"`) adding model-picker persona badges and a `/chilli` writer panel
 
 Consuming writing vaults (such as `SpicyWriter`) symlink into this repo rather than duplicating prompt files.
 
@@ -28,7 +28,7 @@ chilli-pepper/
 │   ├── prompts -> ../prompts
 │   └── templates/           # Manuscript templates (e.g. chapter.md)
 ├── rune-plugin/
-│   └── chilli-writer/       # OpenCode (Rune) plugin (plugin.toml + init.js)
+│   └── chilli-writer/       # OpenCode Desktop plugin (plugin.toml + init.js)
 ├── CREDITS.md               # Full file-by-file upstream provenance table
 └── README.md                # Overview, symlink setup, short attribution
 ```
@@ -40,7 +40,7 @@ chilli-pepper/
    - Keep `opencode/opencode.jsonc` referencing `{file:./prompts/<name>.md}` and `pi/writer.yaml` referencing `.pi/prompts/<name>.md`.
 
 2. **Adding or updating a model:**
-   - Check live model IDs with `opencode2 models`.
+   - Check live model IDs with `opencode models`.
    - Do not guess `#variant` suffixes on `opencode/opencode.jsonc` models — an unknown variant fails model resolution. Either use a bare model ID, a verified catalog variant, or define an explicit variant overlay under `providers.<provider>.models.<model>.variants`.
    - Keep `opencode/opencode.jsonc` (`agents`) and `pi/writer.yaml` (`presets`) in sync whenever adding or renaming a model entry (use the bare model ID without `#variant` in `writer.yaml`), and keep both `agents` and `presets` sorted **alphabetically** by key for human readability.
    - If the model belongs to a new family, add a matching badge rule in `rune-plugin/chilli-writer/init.js` (`PERSONA_BADGES`).
@@ -49,7 +49,7 @@ chilli-pepper/
    - Every prompt imported from or adapted from upstream repos ([`Goochbeater/Spiritual-Spell-Red-Teaming`](https://github.com/Goochbeater/Spiritual-Spell-Red-Teaming/tree/main/Jailbreak-Guide), [`togg53192-cmd/jailbreaks`](https://github.com/togg53192-cmd/jailbreaks), etc.) must be recorded in `CREDITS.md` (and `prompts/INDEX.md` for ENI/Lime lineage notes).
    - Keep `README.md` concise; put detailed per-file provenance in `CREDITS.md`.
 
-4. **OpenCode (Rune) plugin constraints (`rune-plugin/chilli-writer/`):**
+4. **OpenCode Desktop plugin constraints (`rune-plugin/chilli-writer/`):**
    - Psychoscript uses CommonJS (`require("@opencode/plugin")`, `require("@opencode/ui")`, `module.exports = ...`) — do not use ES module `import`/`export` syntax.
    - Do not introduce Node-only dependencies or native code inside `rune-plugin/`.
 
@@ -59,7 +59,7 @@ After editing prompts, `opencode.jsonc`, or `writer.yaml`, verify from a consumi
 
 ```bash
 # Confirm OpenCode v2 resolves all agents and #variants without error
-opencode2 debug agents
+opencode debug agents
 
 # Validate YAML, JSONC, and prompt file targets
 python3 -c '
@@ -73,8 +73,8 @@ print("presets:", len(y["presets"]), "agents:", len(oc["agents"]), "missing:", m
 '
 ```
 
-To test the Rune plugin live:
+To test the plugin in OpenCode Desktop:
 
 ```bash
-opencode-rune --plugin-dir /srv/project/github/chilli-pepper/rune-plugin/chilli-writer --plugin-hot
+opencode-desktop --plugin-dir /srv/project/github/chilli-pepper/rune-plugin/chilli-writer --plugin-hot
 ```

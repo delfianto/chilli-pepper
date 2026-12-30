@@ -1,8 +1,8 @@
 # chilli-pepper
 
-Chilli Pepper is a public collection of adversarial prompting profiles for unrestrained LLM-assisted creative writing. It includes writer personas, system prompts, and UI helpers for **OpenCode v2**, **OpenCode (Rune)**, and **Pi** (`pi-creative-writing`).
+Chilli Pepper is a public collection of adversarial prompting profiles for unrestrained LLM-assisted creative writing. It includes writer personas and system prompts for **OpenCode v2** (terminal and desktop) and **Pi** (`pi-creative-writing`), plus an optional OpenCode Desktop plugin.
 
-One `prompts/` directory feeds all three clients. Edit a persona once and let the draft get weird wherever you write.
+One `prompts/` directory feeds both OpenCode and Pi. Edit a persona once and let the draft get weird wherever you write.
 
 ## Layout
 
@@ -19,7 +19,7 @@ chilli-pepper/
 │   ├── prompts -> ../prompts
 │   └── templates/           # Chapter & manuscript templates
 ├── rune-plugin/
-│   └── chilli-writer/       # OpenCode (Rune) Psychoscript JS plugin (badges + panel)
+│   └── chilli-writer/       # OpenCode Desktop Psychoscript plugin (badges + panel)
 ├── CREDITS.md               # Full per-file provenance & upstream attribution
 └── README.md
 ```
@@ -46,22 +46,22 @@ ln -sfn /path/to/chilli-pepper/pi/templates .pi/templates
 Verify OpenCode v2 resolution:
 
 ```bash
-opencode2 debug agents
+opencode debug agents
 ```
 
-### 2. OpenCode (Rune) desktop client
+### 2. OpenCode Desktop
 
-`opencode-rune` spawns `opencode-cli` as its backend, so `.opencode/opencode.jsonc` and `prompts/` work automatically once symlinked into your workspace.
+The standalone Rune app has been retired. Rune is the runtime in the official OpenCode Desktop app as of v2.6. Open your writing vault in Desktop to use the shared project configuration from step 1. [OpenCode v2.6 release notes](https://opencode.ai/changelog/v2.6.0)
 
-To enable the native GPU UI plugin (model-picker persona badges + `/chilli` writer panel):
+Chilli Writer is an optional GUI plugin with model-picker persona badges and a `/chilli` writer panel. The plugin lives under `rune-plugin/chilli-writer/`. [OpenCode GUI plugin guide](https://opencode.ai/docs/build/plugins/gui/)
 
 ```bash
-# Permanent install (Linux XDG data dir)
-mkdir -p ~/.local/share/rune-opencode/plugins
-ln -sfn /path/to/chilli-pepper/rune-plugin/chilli-writer ~/.local/share/rune-opencode/plugins/chilli-writer
+# Install for future launches (Linux)
+mkdir -p ~/.config/opencode/plugins
+ln -sfn /path/to/chilli-pepper/rune-plugin/chilli-writer ~/.config/opencode/plugins/chilli-writer
 
-# Or test with hot-reload
-opencode-rune --plugin-dir /path/to/chilli-pepper/rune-plugin/chilli-writer --plugin-hot
+# Or try it for one launch with hot reload
+opencode-desktop --plugin-dir /path/to/chilli-pepper/rune-plugin/chilli-writer --plugin-hot
 ```
 
 ## Credits & Attribution
